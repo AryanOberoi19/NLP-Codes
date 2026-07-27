@@ -1,5 +1,4 @@
 # FinFacts - linguistic resources
-# These dictionaries *are* the model. No weights are learned from data.
 
 # Company gazetteer
 _COMPANIES = {
