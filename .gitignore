@@ -7,5 +7,5 @@ venv/
 .vscode/
 
 finpulse/
-finfacts/test.py
 finfacts/README.md
+rule_based_text_classification/README.md
