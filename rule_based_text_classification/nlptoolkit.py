@@ -1,3 +1,4 @@
+import math
 import string
 from collections import Counter
 
@@ -112,3 +113,37 @@ def preprocess(text):
 def accuracy(y_true, y_pred):
     correct = sum(1 for a, b in zip(y_true, y_pred) if a == b)
     return correct / len(y_true)
+
+
+
+def one_hot_encode(document, vocabulary):
+    one_hot_vector = [0] * len(vocabulary)
+    for i, word in enumerate(vocabulary):
+        if word in document:
+            one_hot_vector[i] = 1
+    return one_hot_vector
+
+
+def label_encode_document(document, label_map):
+    return [label_map[word] for word in document if word in label_map]
+
+
+def bag_of_words_encode(document, vocabulary):
+    bow_vector = [0] * len(vocabulary)
+    for word in document:
+        if word in vocabulary:
+            bow_vector[vocabulary.index(word)] += 1
+    return bow_vector
+
+
+
+def tf(word, document):
+    return document.count(word) / len(document)
+
+
+def idf(word, documents):
+    return math.log(len(documents) / sum(1 for document in documents if word in document))
+
+
+def tf_idf(word, document, documents):
+    return tf(word, document) * idf(word, documents)
